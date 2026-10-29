@@ -1,0 +1,13 @@
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/CMakeFiles/FLECSMiniGames.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/CMakeFiles/edit_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/CMakeFiles/rebuild_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/CMakeFiles/list_install_components.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/CMakeFiles/install.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/CMakeFiles/install/local.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/flecs.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/flecs_static.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/edit_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/rebuild_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/list_install_components.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/install.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/install/local.dir
