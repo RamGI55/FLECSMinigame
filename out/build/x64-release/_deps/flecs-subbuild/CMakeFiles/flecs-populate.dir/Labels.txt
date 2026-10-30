@@ -1,0 +1,14 @@
+# Target labels
+ flecs-populate
+# Source files and their labels
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/CMakeFiles/flecs-populate
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/CMakeFiles/flecs-populate.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/CMakeFiles/flecs-populate-complete.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-build.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-configure.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-download.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-install.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-mkdir.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-patch.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-test.rule
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/flecs-subbuild/flecs-populate-prefix/src/flecs-populate-stamp/flecs-populate-update.rule

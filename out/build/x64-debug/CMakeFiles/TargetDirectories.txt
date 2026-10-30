@@ -11,3 +11,11 @@ C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/C
 C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/list_install_components.dir
 C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/install.dir
 C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/CMakeFiles/install/local.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/SDL3-shared.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/SDL3_test.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/SDL_uclibc.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/edit_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/rebuild_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/list_install_components.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/install.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/CMakeFiles/install/local.dir

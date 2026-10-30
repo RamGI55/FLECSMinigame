@@ -1,0 +1,3 @@
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/sdl3-subbuild/CMakeFiles/sdl3-populate.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/sdl3-subbuild/CMakeFiles/edit_cache.dir
+C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/sdl3-subbuild/CMakeFiles/rebuild_cache.dir
