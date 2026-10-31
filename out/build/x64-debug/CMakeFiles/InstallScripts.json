@@ -1,9 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/cmake_install.cmake",
-		"C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/flecs-build/cmake_install.cmake",
-		"C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-debug/_deps/sdl3-build/cmake_install.cmake"
-	],
-	"Parallel" : false
-}

@@ -1,7 +1,7 @@
 ﻿# CMakeList.txt : CMake project for FLECSMiniGames, include source and define
 # project specific logic here.
 #
-cmake_minimum_required (VERSION 3.10)
+cmake_minimum_required (VERSION 3.21)
 
 # Enable Hot Reload for MSVC compilers if supported.
 if (POLICY CMP0141)
@@ -19,15 +19,17 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
     GIT_TAG release-3.2.0
 ) 
- 
+
 FetchContent_Declare(
     flecs
     GIT_REPOSITORY https://github.com/SanderMertens/flecs.git
     GIT_TAG master
 )
- 
 # Add source to this project's executable.
-add_executable (FLECSMiniGames "main.cpp" "Components.h")
+add_executable (FLECSMiniGames "main.cpp" "Components.h"
+        Grid.h
+        Helper.h
+)
 
 # Using C++ 20 Substituted Legacy global setting
 target_compile_features(FLECSMiniGames PRIVATE cxx_std_20)
@@ -35,6 +37,12 @@ FetchContent_MakeAvailable(flecs)
 FetchContent_MakeAvailable(SDL3) 
 target_link_libraries(FLECSMiniGames PRIVATE flecs::flecs_static)
 target_link_libraries(FLECSMiniGames PRIVATE SDL3::SDL3)
+
+# Copy runtime DLLs (SDL3.dll) next to the executable so it can launch
+add_custom_command(TARGET FLECSMiniGames POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_RUNTIME_DLLS:FLECSMiniGames> $<TARGET_FILE_DIR:FLECSMiniGames>
+  COMMAND_EXPAND_LISTS
+)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET FLECSMiniGames PROPERTY CXX_STANDARD 20)

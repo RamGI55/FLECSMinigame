@@ -4,7 +4,10 @@
 # Build outputs
 [Bb]in/
 [Oo]bj/
+out/
+cmake-build-*/
 
 # User-specific files
 *.user
 *.suo
+

@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"C:/ProjectValut/FlecsMini/FLECSMiniGames/out/build/x64-release/_deps/sdl3-subbuild/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
