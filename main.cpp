@@ -7,7 +7,7 @@
 using namespace Components;
 
 static flecs::world ecs; 
-static SDL_Renderer* renderer = NULL; 
+static SDL_Renderer* renderer;
 static SDL_Window* window = NULL;
 
 // Singleton - should work in the different game set - InputComponent
@@ -35,7 +35,6 @@ void MoveBlock (flecs::iter* it)
 	}
 }
 
-
 void ChangeScene(flecs::world& InWorld)
 {
 	// InWorld.delete_with(flecs::ChildOf, InWorld.entity<ScreenRoot());
@@ -59,6 +58,7 @@ void MenuScene(flecs::iter* it, size_t, MenuScreen& screen )
 	flecs::entity buttonText = ecsRef.entity("Menu")
 									.add<TextRendering>()
 									.add<Position>();
+
 }
 
 void IngameMenu(flecs::iter* it, size_t, MenuScreen& screen)
@@ -92,11 +92,6 @@ bool ClearRow()
 	return false;
 }
 
-/*flecs::entity TetrominoBuilder()
-{
-	// TODO: use the query and generate Tetromino by the type.
-
-}*/
 
 void DrawBlock(flecs::iter* it, TetrominoShape shape)
 {
@@ -112,7 +107,6 @@ void SystemCall()
 
 void DrawTheGrid()
 {
-
 	const auto& tetrisGrid = ecs.get<GridComponent>();
 	//Get window surface
 	SDL_Surface* screenSurface = SDL_GetWindowSurface(window);
@@ -126,7 +120,6 @@ int Quit()
 	return EXIT_SUCCESS;
 }
 
-
 int main(int argc, char* argv[])
 {
 
@@ -136,11 +129,14 @@ int main(int argc, char* argv[])
 		return -1;
 	}
 
+
+	// Initalising Flecs Web API to monitoring list of the entity.
+
 	ecs.component<WindowSizeComp>().add(EcsSingleton);
 	ecs.set<WindowSizeComp>({850, 1000});
 
 	ecs.component<GridComponent>().add(EcsSingleton);
-	ecs.set<GridComponent>({10, 15});
+	ecs.set<GridComponent>({150, 100 , 36, 36, 12, 20});
 
 	// Generate Tetromino - use prefabs.
 	flecs::entity TetrominoPrefab = ecs.entity()
@@ -153,8 +149,14 @@ int main(int argc, char* argv[])
 		SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Cannot Init Window :%s \n", SDL_GetError());
 		SDL_Quit();
 		return -1;
-
 	}
+
+	// Renderer is valid only after SDL_CreateWindowAndRenderer succeeds;
+	// set() copies the pointer, so this must come after creation.
+	ecs.component<RendererComp>().add(EcsSingleton);
+	ecs.set<RendererComp>({ renderer });
+
+	RegisterSystems(ecs);
 
 	bool IsRunning = true;
 	SystemCall();
@@ -175,15 +177,14 @@ int main(int argc, char* argv[])
 			}
 		}
 
-		// TODO : MAIN LOGIC LOOP NEED TO RUN IN TICK
-		ecs.progress();   // once per frame, outside the event loop, returns bool but not nessersary to be instanited, should be in the tick loop.
-
+		// Clear first so systems' drawing (e.g. DrawGrid in OnStore) isn't wiped.
 		SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0xFF);
 		SDL_RenderClear(renderer);
 
-		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
-		SDL_RenderDebugText(renderer, 250, 100, "Epstein fuck flecs :)");
+		// TODO : MAIN LOGIC LOOP NEED TO RUN IN TICK
+		ecs.progress();   // once per frame, outside the event loop, returns bool but not nessersary to be instanited, should be in the tick loop.
 
+		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
 		SDL_RenderPresent(renderer);
 	}
 

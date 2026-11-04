@@ -11,6 +11,9 @@ endif()
 
 project ("FLECSMiniGames")
 
+# Emit compile_commands.json so clangd (nvim LSP) can find FetchContent headers
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 # Fetching Libraries
 include(FetchContent)
 
@@ -23,12 +26,15 @@ FetchContent_Declare(
 FetchContent_Declare(
     flecs
     GIT_REPOSITORY https://github.com/SanderMertens/flecs.git
-    GIT_TAG master
+    GIT_TAG v4.2.0
+    GIT_SHALLOW TRUE
 )
 # Add source to this project's executable.
 add_executable (FLECSMiniGames "main.cpp" "Components.h"
         Grid.h
         Helper.h
+        InputSystem.h
+        GameSystem.h
 )
 
 # Using C++ 20 Substituted Legacy global setting
