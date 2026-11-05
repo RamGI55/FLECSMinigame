@@ -1,5 +1,7 @@
 # Visual Studio
 .vs/
+.idea/
+.claude/
 
 # Build outputs
 [Bb]in/
@@ -10,4 +12,5 @@ cmake-build-*/
 # User-specific files
 *.user
 *.suo
+
 

@@ -35,6 +35,7 @@ add_executable (FLECSMiniGames "main.cpp" "Components.h"
         Helper.h
         InputSystem.h
         GameSystem.h
+        TetrominoSystem.h
 )
 
 # Using C++ 20 Substituted Legacy global setting

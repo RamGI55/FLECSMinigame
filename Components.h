@@ -14,23 +14,39 @@
 #include <cstdint>
 #include <string>
 
-namespace Components {
-enum TetrominoType : uint16_t {
-  None = 0,
-  Straight = 1 << 0,
-  Square = 1 << 1,
-  T = 1 << 2,
-  L = 1 << 4,
-  Skew = 1 << 8,
+constexpr int16_t GridCols = 12;
+constexpr int16_t GridRows = 20;
+
+constexpr uint16_t TetrominoShapes[7][4] = {
+  {0x0F00, 0x2222, 0x00F0, 0x4444},   // I
+  {0x6600, 0x6600, 0x6600, 0x6600},   // O
+  {0x4E00, 0x4640, 0x0E40, 0x4C40 },  // T
+  {0x6C00, 0x4620, 0x06C0, 0x8C40 },  // S
+  {0xC600, 0x2640, 0x0C60, 0x4C80 },  // Z
+  {0x8E00, 0x6440, 0x0E20, 0x44C0 },  // J
+  {0x4460, 0x0E80, 0xC440, 0x2E00 }   // L
 };
 
-enum TetrominoColour {
-  Cyan,
-  Tangerine,
-  Gold,
-  Emerald,
-  Crimson,
-  Orchid,
+constexpr SDL_Color TetrominoColours[7] = {
+  { 0, 240, 240, 255},
+  { 240, 240, 0, 255},
+  { 240, 0 ,240, 255},
+  { 0, 240, 0, 255},
+    { 120, 6, 6 , 255},
+  { 17, 17, 132, 255},
+  {240, 165, 0, 255}
+};
+
+namespace Components {
+
+enum TetrominoType {  // index into TetrominoShapes / TetrominoColours
+  I = 0,
+  O,
+  T,
+  S,
+  Z,
+  J,
+  L,
 };
 
 enum EInputAction : uint8_t {
@@ -41,8 +57,7 @@ enum EInputAction : uint8_t {
   Drop = 1 << 4,
 };
 
-struct RendererComp // may muitiple renderer for the single game instance - for
-                    // simple project only one renderer is enough.
+struct RendererComp
 {
   SDL_Renderer *renderer;
 };
@@ -93,16 +108,28 @@ struct GridComponent {
   int16_t ColoumnN, RowsN;       // for number of the grid.
 };
 
-struct WindowSizeComp {
-  int16_t x, y; // Window size to SDL.
+struct TetrisBoardComponent
+{
+  std::array<std::array<uint8_t, GridCols>, GridRows> grid{};
 };
 
-struct TetrominoShape {
-  std::array<uint8_t, 4> cells; // 4x4 array. 1 for filled, 0 for empty
-  char fit;
-  char CanRotate;
+struct WindowSizeComp
+{
+  int16_t x, y;
 };
 
+struct ActivePiece
+{
+  TetrominoType type;
+  uint8_t rotation;
+  int16_t x, y;
+};
+
+struct ReservePiece
+{
+  std::array<TetrominoType, 7> orders;
+  uint8_t next = 7;
+};
 struct ColourComp {
   uint8_t r, g, b, a;
 };

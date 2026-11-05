@@ -6,16 +6,31 @@
 #define FLECSMINIGAMES_GAMESYSTEM_H
 
 #include "Components.h"
+#include "Helper.h"
 
 using namespace Components;
 class GameSystem {
 public:
-private:
-  void SetTetrominos(TetrominoShape &Shape) {}
 
-  bool LineCheck() { return true; }
 
-  std::vector<TetrominoShape> ShapeLists;
+  bool IsFits()
+  {
+
+  }
+
+  void RotateTetromino(ActivePiece& a)
+  {
+
+  }
+
+  void DrawActivePiece(RendererComp& r)
+  {
+    SDL_Renderer* renderer = r;
+    SDL_RenderDrawRect(renderer, &r.active);
+
+
+  }
+
 };
 
 #endif // FLECSMINIGAMES_GAMESYSTEM_H

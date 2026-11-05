@@ -3,37 +3,13 @@
 #include <SDL3/SDL.h>
 #include "Components.h"
 #include "Grid.h"
+#include "InputSystem.h"
 
 using namespace Components;
 
 static flecs::world ecs; 
 static SDL_Renderer* renderer;
 static SDL_Window* window = NULL;
-
-// Singleton - should work in the different game set - InputComponent
-void MoveBlock (flecs::iter* it)
-{
-	const bool* keyState = SDL_GetKeyboardState(NULL);
-
-	// input - must de-coupled from game logic.
-	if (keyState[SDL_SCANCODE_UP]) {
-		SDL_Log("Up");
-	}
-	if (keyState[SDL_SCANCODE_DOWN]) {
-		SDL_Log("Down");
-	}
-	if (keyState[SDL_SCANCODE_LEFT]) {
-		SDL_Log("Left");
-	}
-	if (keyState[SDL_SCANCODE_RIGHT]) {
-		SDL_Log("Right");
-	}
-
-	if (keyState[SDL_SCANCODE_SPACE])
-	{
-		SDL_Log("Space");
-	}
-}
 
 void ChangeScene(flecs::world& InWorld)
 {
@@ -93,17 +69,6 @@ bool ClearRow()
 }
 
 
-void DrawBlock(flecs::iter* it, TetrominoShape shape)
-{
-}
-
-
-void SystemCall()
-{
-	ecs.system()
-		.each(MoveBlock);
-
-}
 
 void DrawTheGrid()
 {
@@ -130,17 +95,25 @@ int main(int argc, char* argv[])
 	}
 
 
-	// Initalising Flecs Web API to monitoring list of the entity.
-
 	ecs.component<WindowSizeComp>().add(EcsSingleton);
 	ecs.set<WindowSizeComp>({850, 1000});
 
 	ecs.component<GridComponent>().add(EcsSingleton);
-	ecs.set<GridComponent>({150, 100 , 36, 36, 12, 20});
+	ecs.set<GridComponent>({150, 100 , 36, 36, GridCols, GridRows});
 
-	// Generate Tetromino - use prefabs.
-	flecs::entity TetrominoPrefab = ecs.entity()
-	.add(flecs::Prefab);
+	ecs.component<TetrisBoardComponent>().add(flecs::Singleton);
+	ecs.set<TetrisBoardComponent>({});
+
+	ecs.component<InputModificationComp>().add(EcsSingleton);
+	ecs.set<InputModificationComp>({0,0});
+
+	ecs.component<ReservePiece>().add(EcsSingleton);
+	ecs.set<ReservePiece>({});
+
+	ecs.component<ActivePiece>().add(EcsSingleton);
+
+	InputSystem(ecs);
+	SpawnTetromino(ecs);
 
 	const WindowSizeComp& cs = ecs.get<WindowSizeComp>();
 
@@ -151,15 +124,13 @@ int main(int argc, char* argv[])
 		return -1;
 	}
 
-	// Renderer is valid only after SDL_CreateWindowAndRenderer succeeds;
-	// set() copies the pointer, so this must come after creation.
 	ecs.component<RendererComp>().add(EcsSingleton);
 	ecs.set<RendererComp>({ renderer });
 
-	RegisterSystems(ecs);
+	RegisterSystems(ecs);          // grid lines (OnStore)
+	RegisterTetrominoSystems(ecs); // board + active piece (OnStore, drawn after grid)
 
 	bool IsRunning = true;
-	SystemCall();
 
 	// Get the tick.
 	const Uint64 now = SDL_GetTicks();
@@ -177,7 +148,6 @@ int main(int argc, char* argv[])
 			}
 		}
 
-		// Clear first so systems' drawing (e.g. DrawGrid in OnStore) isn't wiped.
 		SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0xFF);
 		SDL_RenderClear(renderer);
 

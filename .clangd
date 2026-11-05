@@ -1,0 +1,4 @@
+CompileFlags:
+  CompilationDatabase: cmake-build-debug
+  # compile_commands.json uses MSVC (cl.exe) flags; parse them in clang-cl mode
+  Compiler: clang-cl
