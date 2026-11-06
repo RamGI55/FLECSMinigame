@@ -4,10 +4,11 @@
 #include "Components.h"
 #include "Grid.h"
 #include "InputSystem.h"
+#include "TetrominoSystem.h"
 
 using namespace Components;
 
-static flecs::world ecs; 
+static flecs::world ecs;
 static SDL_Renderer* renderer;
 static SDL_Window* window = NULL;
 
@@ -43,33 +44,6 @@ void IngameMenu(flecs::iter* it, size_t, MenuScreen& screen)
 	// duplicate the UI over the in game
 }
 
-void GameOverScene(flecs::iter* it, size_t, GameOverScreen& screen)
-{
-	// Save the player's stats - Name and score.
-
-	flecs::world ecsRef = flecs::world().get_world();
-	ChangeScene(ecsRef);
-
-}
-
-void TextRenderingSystem(flecs::iter* it, size_t, TextRendering& text)
-{
-
-}
-
-void InitialisingGrid()
-{
-
-}
-
-
-bool ClearRow()
-{
-	return false;
-}
-
-
-
 void DrawTheGrid()
 {
 	const auto& tetrisGrid = ecs.get<GridComponent>();
@@ -95,6 +69,7 @@ int main(int argc, char* argv[])
 	}
 
 
+
 	ecs.component<WindowSizeComp>().add(EcsSingleton);
 	ecs.set<WindowSizeComp>({850, 1000});
 
@@ -110,10 +85,21 @@ int main(int argc, char* argv[])
 	ecs.component<ReservePiece>().add(EcsSingleton);
 	ecs.set<ReservePiece>({});
 
-	ecs.component<ActivePiece>().add(EcsSingleton);
+	ecs.component<ActivePiece>()
+		.member<TetrominoType>("type")
+		.member<uint8_t>("rotation")
+		.member<int16_t>("x")
+		.member<int16_t>("y")
+		.add(EcsSingleton);
 
-	InputSystem(ecs);
+	ecs.component<DropTimerComp>().add(EcsSingleton);
+	ecs.set<DropTimerComp>({});
+
+	ecs.component<GameOver>();
+	ecs.component<Paused>();
+
 	SpawnTetromino(ecs);
+	InputSystem(ecs);
 
 	const WindowSizeComp& cs = ecs.get<WindowSizeComp>();
 
@@ -127,8 +113,14 @@ int main(int argc, char* argv[])
 	ecs.component<RendererComp>().add(EcsSingleton);
 	ecs.set<RendererComp>({ renderer });
 
-	RegisterSystems(ecs);          // grid lines (OnStore)
-	RegisterTetrominoSystems(ecs); // board + active piece (OnStore, drawn after grid)
+	RegisterSystems(ecs);
+	RegisterTetrominoSystems(ecs);
+
+#ifndef NDEBUG
+	// REST API + explorer (https://www.flecs.dev/explorer). Local machine only.
+	ecs.import<flecs::stats>();
+	ecs.set<flecs::Rest>({ 0, ecs_os_strdup("127.0.0.1"), nullptr });
+#endif
 
 	bool IsRunning = true;
 
@@ -152,7 +144,8 @@ int main(int argc, char* argv[])
 		SDL_RenderClear(renderer);
 
 		// TODO : MAIN LOGIC LOOP NEED TO RUN IN TICK
-		ecs.progress();   // once per frame, outside the event loop, returns bool but not nessersary to be instanited, should be in the tick loop.
+		ecs.progress();  // once per frame, outside the event loop, returns bool but not nessersary to be instanited, should be in the tick loop.
+
 
 		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
 		SDL_RenderPresent(renderer);

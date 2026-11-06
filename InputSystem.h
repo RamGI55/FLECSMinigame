@@ -28,7 +28,6 @@ inline void MovingPiece(const InputModificationComp& imc, const TetrisBoardCompo
     {
         TryRotateBlock(tbc, p);
     }
-    // Space (Drop) is handled by TestSpawn for now.
 }
 
 inline void RecongiseInput(InputModificationComp& imc)
@@ -46,34 +45,6 @@ inline void RecongiseInput(InputModificationComp& imc)
     imc.held = now;
 }
 
-inline void SpawnTetromino(flecs::world &ecs)
-{
-    ReservePiece& reserve = ecs.get_mut<ReservePiece>();
-    const TetrisBoardComponent& board = ecs.get<TetrisBoardComponent>();
-
-    ActivePiece p{};
-    p.type     = GetNextTetromino(reserve);
-    p.rotation = 0;
-    p.x        = GridCols / 2 - 2;
-    p.y        = 0;
-
-    if (!BlockFits(board, p, p.rotation, p.x, p.y))
-    {
-        ecs.add<GameOver>();
-    }
-
-    ecs.set<ActivePiece>(p);
-}
-
-inline void TestSpawn(flecs::iter& it, size_t, const InputModificationComp& imc)
-{
-    if (imc.pressed & Drop)
-    {
-        flecs::world w = it.world();
-        SpawnTetromino(w);
-    }
-}
-
 inline void InputSystem(flecs::world &ecs)
 {
     ecs.system<InputModificationComp>("InputPolling")
@@ -87,12 +58,6 @@ inline void InputSystem(flecs::world &ecs)
         .term_at(2).src<ActivePiece>()
         .kind(flecs::OnUpdate)
         .each(MovingPiece);
-
-    // in InputSystem(ecs):
-    ecs.system<const InputModificationComp>("TestSpawn")
-        .term_at(0).src<InputModificationComp>()
-        .kind(flecs::OnUpdate)
-        .each(TestSpawn);
 
 }
 

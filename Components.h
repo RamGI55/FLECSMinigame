@@ -40,7 +40,7 @@ constexpr SDL_Color TetrominoColours[7] = {
 namespace Components {
 
 enum TetrominoType {  // index into TetrominoShapes / TetrominoColours
-  I = 0,
+  I,
   O,
   T,
   S,
@@ -55,6 +55,12 @@ enum EInputAction : uint8_t {
   Down = 1 << 2,
   Rotate = 1 << 3,
   Drop = 1 << 4,
+};
+
+struct DropTimerComp
+{
+  float elapsed = 0.0f;
+  float interval = 0.8f;
 };
 
 struct RendererComp

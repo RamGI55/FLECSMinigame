@@ -13,5 +13,4 @@ inline int GenerateRandomInt (int min, int max)
     return distrib(gen);
 }
 
-
 #endif //FLECSMINIGAMES_HELPER_H

@@ -5,8 +5,11 @@
 #ifndef FLECSMINIGAMES_TETROMINOSYSTEM_H
 #define FLECSMINIGAMES_TETROMINOSYSTEM_H
 #include <flecs.h>
+#include <iostream>
+
 #include "Components.h"
 #include "Helper.h"
+#include "InputSystem.h"
 #include "SDL3/SDL_render.h"
 
 using namespace Components;
@@ -21,6 +24,7 @@ inline void DrawCell (SDL_Renderer* rd, const GridComponent& g, int col, int row
     SDL_SetRenderDrawColor(rd, colour.r, colour.g, colour.b, colour.a);
     SDL_RenderFillRect(rd, &r);
 }
+
 
 inline void DrawBoard (const RendererComp& rd, const GridComponent&g, const TetrisBoardComponent& bc)
 {
@@ -54,7 +58,7 @@ inline void DrawActiveBlock(const RendererComp& rd, const GridComponent& g, cons
     }
 }
 
-inline bool BlockFits (const TetrisBoardComponent& bc, const ActivePiece& ap, uint8_t Rot, int posX, int posY)
+inline bool BlockFits (const TetrisBoardComponent& bc, ActivePiece& ap, uint8_t Rot, int posX, int posY)
 {
     const uint16_t m = TetrominoShapes[(int)ap.type][Rot];
     for (int i =0 ; i< 16; i++)
@@ -75,6 +79,12 @@ inline bool BlockFits (const TetrisBoardComponent& bc, const ActivePiece& ap, ui
     }
     return true;
 }
+
+inline void LockTheBlock(const TetrisBoardComponent& bc, const ActivePiece& ap)
+{
+
+}
+
 
 inline void TryRotateBlock(const TetrisBoardComponent& bc, ActivePiece& ap)
 {
@@ -113,10 +123,45 @@ inline TetrominoType GetNextTetromino(ReservePiece& r)
     return r.orders[r.next++];
 }
 
-inline void LockTheBlock(TetrisBoardComponent& bc, const ActivePiece& ap)
+inline void SpawnTetromino(flecs::world &ecs)
 {
+    ReservePiece& reserve = ecs.get_mut<ReservePiece>();
+    const TetrisBoardComponent& board = ecs.get<TetrisBoardComponent>();
 
+    ActivePiece p{};
+    p.type     = GetNextTetromino(reserve);
+    p.rotation = 0;
+    p.x        = GridCols / 2 - 2;
+    p.y        = 0;
+
+    if (!BlockFits(board, p, p.rotation, p.x, p.y))
+    {
+        ecs.add<GameOver>();
+    }
+
+    ecs.set<ActivePiece>(p);
 }
+
+inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, const TetrisBoardComponent& bc, ActivePiece& ap)
+{
+    flecs::world w = it.world();
+    if (w.has<GameOver>()) return;
+    if (w.has<Paused>()) return; // Make sure add the component(tag) in the main loop!
+
+    timer.elapsed += it.delta_time();
+    if (timer.elapsed < timer.interval) return;
+    timer.elapsed -= timer.interval;
+
+    if (BlockFits(bc, ap, ap.rotation, ap.x, ap.y + 1))
+    {
+        ++ap.y;
+        return;
+    }
+
+    LockTheBlock(bc, ap);
+    SpawnTetromino(w);
+}
+
 
 // Render systems. Register after Grid.h's RegisterSystems so blocks draw on top of grid lines.
 inline void RegisterTetrominoSystems(flecs::world& ecs)
@@ -134,6 +179,13 @@ inline void RegisterTetrominoSystems(flecs::world& ecs)
         .term_at(2).src<ActivePiece>()
         .kind(flecs::OnStore)
         .each(DrawActiveBlock);
+
+    ecs.system<DropTimerComp, const TetrisBoardComponent, ActivePiece>("DropTetromino")
+        .term_at(0).src<DropTimerComp>()
+        .term_at(1).src<TetrisBoardComponent>()
+        .term_at(2).src<ActivePiece>()
+        .kind(flecs::OnUpdate)
+        .each(ApplyGravity);
 }
 
 
