@@ -16,8 +16,8 @@ using namespace Components;
 
 inline void DrawCell (SDL_Renderer* rd, const GridComponent& g, int col, int row, SDL_Color colour)
 {
-    SDL_FRect r {float (g.x + col * g.GridWidth + 1),
-                float (g.y + row * g.GridHeight + 1),
+    SDL_FRect r {float(g.x + col * g.GridWidth + 1),
+                float(g.y + row * g.GridHeight + 1),
                 float(g.GridWidth - 2),
                 float(g.GridHeight - 2)
     };
@@ -61,30 +61,31 @@ inline void DrawActiveBlock(const RendererComp& rd, const GridComponent& g, cons
 inline bool BlockFits (const TetrisBoardComponent& bc, ActivePiece& ap, uint8_t Rot, int posX, int posY)
 {
     const uint16_t m = TetrominoShapes[(int)ap.type][Rot];
-    for (int i =0 ; i< 16; i++)
+    for (int i = 0; i < 16; i++)    // What is 16 stands for? - change it as constraint number. 
     {
-        if (!(m & (0x8000 >> i) )) continue;
+        if (!(m & (0x8000 >> i))) continue;
         // Get the position from active piece
         const int x = posX + i % 4;
         const int y = posY + i / 4;
 
-        if (x < 0 || x >= GridCols || y >= GridRows ) // does out of boundary?
+        // TODO: has to differnciate hit bottom, hit side and hit blocks to make fit or gameover logic. 
+        if (x < 0 || x >= GridCols || y >= GridRows) // does out of boundary?
         {
             return false;
         }
-        if (y >= 0 && bc.grid[y][x]) // does have locked block?
+        if (y >= 0 && bc.grid[y][x]) // does have locked block? does grid built for store the fitred block? 
         {
             return false;
         }
-    }
+    } 
     return true;
 }
+
 
 inline void LockTheBlock(const TetrisBoardComponent& bc, const ActivePiece& ap)
 {
 
 }
-
 
 inline void TryRotateBlock(const TetrisBoardComponent& bc, ActivePiece& ap)
 {
@@ -157,7 +158,7 @@ inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, const T
         ++ap.y;
         return;
     }
-
+    // ?? 
     LockTheBlock(bc, ap);
     SpawnTetromino(w);
 }
@@ -187,8 +188,6 @@ inline void RegisterTetrominoSystems(flecs::world& ecs)
         .kind(flecs::OnUpdate)
         .each(ApplyGravity);
 }
-
-
 
 
 #endif //FLECSMINIGAMES_TETROMINOSYSTEM_H

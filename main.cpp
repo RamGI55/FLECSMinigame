@@ -68,8 +68,6 @@ int main(int argc, char* argv[])
 		return -1;
 	}
 
-
-
 	ecs.component<WindowSizeComp>().add(EcsSingleton);
 	ecs.set<WindowSizeComp>({850, 1000});
 
