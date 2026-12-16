@@ -82,9 +82,50 @@ inline bool BlockFits (const TetrisBoardComponent& bc, ActivePiece& ap, uint8_t 
 }
 
 
-inline void LockTheBlock(const TetrisBoardComponent& bc, const ActivePiece& ap)
+inline void LockTheBlock(TetrisBoardComponent& bc, const ActivePiece& ap, flecs::world& w) 
 {
+    const uint16_t m = TetrominoShapes[(int)ap.type][ap.rotation];
+    for (int i = 0; i < 16; ++i)
+    {
+        if (!(m & (0x8000 >> i))) continue;
+        const int x = ap.x + i % 4;
+        const int y = ap.y + i / 4;
+        if (y < 0) { w.add<GameOver>(); return; }      // "lock out": locked above the board
+        bc.grid[y][x] = (uint8_t)ap.type + 1;           // +1 so 0 still means empty (matches DrawBoard)
+    }
+}
 
+
+inline int DeleteTheRow(TetrisBoardComponent& bc, flecs::world& w)
+{
+    int write = GridRows - 1; 
+    for (int read = GridRows - 1; read >= 0; --read)
+    {
+        bool full = true; 
+        for (int x = 0; x < GridCols; ++x)
+        {
+            if (!bc.grid[x][read])
+            {
+                full = false;
+                break; 
+            }
+            if (full)
+            {
+                continue; 
+            }
+            if (write != read)
+            {
+               bc.grid[write] = bc.grid[read];
+            }
+            --write; 
+        }
+    }
+    const int cleared = write + 1;
+    for (int y = write; y >= 0; --y)
+    {
+        bc.grid[y].fill(0);
+    }
+    return cleared; 
 }
 
 inline void TryRotateBlock(const TetrisBoardComponent& bc, ActivePiece& ap)
@@ -107,7 +148,7 @@ inline void SetReserve(ReservePiece& r)
     {
         r.orders[i] = (TetrominoType)i;
     }
-    for (int i = 6 ; i >0 ; --i)
+    for (int i = 6 ; i > 0 ; --i)
     {
         int j = GenerateRandomInt(0, i);
         std::swap(r.orders[i], r.orders[j]);
@@ -143,7 +184,7 @@ inline void SpawnTetromino(flecs::world &ecs)
     ecs.set<ActivePiece>(p);
 }
 
-inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, const TetrisBoardComponent& bc, ActivePiece& ap)
+inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, TetrisBoardComponent& bc, ActivePiece& ap)
 {
     flecs::world w = it.world();
     if (w.has<GameOver>()) return;
@@ -159,7 +200,8 @@ inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, const T
         return;
     }
     // ?? 
-    LockTheBlock(bc, ap);
+    LockTheBlock(bc, ap, w);
+    DeleteTheRow(bc, w); 
     SpawnTetromino(w);
 }
 
@@ -181,7 +223,7 @@ inline void RegisterTetrominoSystems(flecs::world& ecs)
         .kind(flecs::OnStore)
         .each(DrawActiveBlock);
 
-    ecs.system<DropTimerComp, const TetrisBoardComponent, ActivePiece>("DropTetromino")
+    ecs.system<DropTimerComp, TetrisBoardComponent, ActivePiece>("DropTetromino")
         .term_at(0).src<DropTimerComp>()
         .term_at(1).src<TetrisBoardComponent>()
         .term_at(2).src<ActivePiece>()
