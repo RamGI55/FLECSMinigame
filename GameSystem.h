@@ -10,26 +10,6 @@
 
 using namespace Components;
 class GameSystem {
-public:
-
-
-  bool IsFits()
-  {
-
-  }
-
-  void RotateTetromino(ActivePiece& a)
-  {
-
-  }
-
-  void DrawActivePiece(RendererComp& r)
-  {
-    SDL_Renderer* renderer = r;
-    SDL_RenderDrawRect(renderer, &r.active);
-
-
-  }
 
 };
 

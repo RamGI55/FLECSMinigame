@@ -80,7 +80,9 @@ int main(int argc, char* argv[])
 	ecs.component<InputModificationComp>().add(EcsSingleton);
 	ecs.set<InputModificationComp>({0,0});
 
-	ecs.component<ReservePiece>().add(EcsSingleton);
+	ecs.component<ReservePieces>().add(EcsSingleton);
+	ecs.set<ReservePieces>({});
+
 	ecs.set<ReservePiece>({});
 
 	ecs.component<ActivePiece>()
@@ -122,9 +124,6 @@ int main(int argc, char* argv[])
 
 	bool IsRunning = true;
 
-	// Get the tick.
-	const Uint64 now = SDL_GetTicks();
-	// Main Game Loop 
 	while (IsRunning)
 	{
 		SDL_Event event;
@@ -137,13 +136,10 @@ int main(int argc, char* argv[])
 				IsRunning = false;
 			}
 		}
-
 		SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0xFF);
 		SDL_RenderClear(renderer);
 
-		// TODO : MAIN LOGIC LOOP NEED TO RUN IN TICK
-		ecs.progress();  // once per frame, outside the event loop, returns bool but not nessersary to be instanited, should be in the tick loop.
-
+		ecs.progress();
 
 		SDL_SetRenderDrawColor(renderer, 255, 255, 255, SDL_ALPHA_OPAQUE);
 		SDL_RenderPresent(renderer);

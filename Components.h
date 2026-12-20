@@ -133,6 +133,13 @@ struct ActivePiece
 
 struct ReservePiece
 {
+  TetrominoType type;
+  uint8_t rotation;
+  int16_t x, y;
+};
+
+struct ReservePieces
+{
   std::array<TetrominoType, 7> orders;
   uint8_t next = 7;
 };
