@@ -105,7 +105,8 @@ struct BlockLayout {
 struct PlayerComp // work as player and player controller both (for now)
 {
   SDL_Joystick *Joystick = NULL;
-  int8_t playerid; // Check who scored in the game. 
+  char* playerName;
+  int8_t playerid; // Check who scored in the game.
   int32_t score;
 };
 
@@ -173,6 +174,7 @@ struct Pressed {};
 struct OnCursor {};
 struct OffCursor {};
 struct Interactable {};
+struct KeyboardTyping {};
 
 // GameState
 struct GameOver {};

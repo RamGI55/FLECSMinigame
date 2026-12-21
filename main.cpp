@@ -144,6 +144,11 @@ int main(int argc, char* argv[])
 			{
 				IsRunning = false;
 			}
+
+			if (event.type == SDL_EVENT_TEXT_INPUT)
+			{
+
+			}
 		}
 		SDL_SetRenderDrawColor(renderer, 0x00, 0x00, 0x00, 0xFF);
 		SDL_RenderClear(renderer);

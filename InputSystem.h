@@ -40,8 +40,8 @@ inline void RecongiseInput(InputModificationComp& imc)
     if (k[SDL_SCANCODE_DOWN]) now |= Down;
     if (k[SDL_SCANCODE_UP]) now |= Rotate;
     if (k[SDL_SCANCODE_SPACE]) now |= Drop;
-    if (k[SDL_SCANCODE_P]) now |= Pause; 
- 
+    if (k[SDL_SCANCODE_P]) now |= Pause;
+
     imc.pressed = now & ~imc.held;
     imc.held = now;
 }
@@ -49,7 +49,7 @@ inline void RecongiseInput(InputModificationComp& imc)
 inline void PauseGame(flecs::iter& it, size_t, const InputModificationComp& imc)
 {
     flecs::world ecs = it.stage();
-    if (!imc.pressed & Pause)
+    if (!(imc.pressed & Pause))
         return; 
 
     if (imc.pressed & Pause)
@@ -67,6 +67,7 @@ inline void PauseGame(flecs::iter& it, size_t, const InputModificationComp& imc)
 
 inline void InputSystem(flecs::world &ecs)
 {
+
     ecs.system<InputModificationComp>("InputPolling")
         .term_at(0).src<InputModificationComp>()
         .kind(flecs::OnLoad)
@@ -74,6 +75,8 @@ inline void InputSystem(flecs::world &ecs)
 
     ecs.system< const InputModificationComp>("PauseGame")
         .term_at(0).src<InputModificationComp>()
+        .without<GameOver>().src<GameOver>()
+        .without<KeyboardTyping>().src<KeyboardTyping>()
         .kind(flecs::OnUpdate)
         .each(PauseGame);
 
