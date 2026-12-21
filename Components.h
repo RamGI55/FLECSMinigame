@@ -32,7 +32,7 @@ constexpr SDL_Color TetrominoColours[7] = {
   { 240, 240, 0, 255},
   { 240, 0 ,240, 255},
   { 0, 240, 0, 255},
-    { 120, 6, 6 , 255},
+  { 120, 6, 6 , 255},
   { 17, 17, 132, 255},
   {240, 165, 0, 255}
 };
@@ -55,6 +55,7 @@ enum EInputAction : uint8_t {
   Down = 1 << 2,
   Rotate = 1 << 3,
   Drop = 1 << 4,
+  Pause = 1 << 5, 
 };
 
 struct DropTimerComp
@@ -104,7 +105,7 @@ struct BlockLayout {
 struct PlayerComp // work as player and player controller both (for now)
 {
   SDL_Joystick *Joystick = NULL;
-  int8_t playerid;
+  int8_t playerid; // Check who scored in the game. 
   int32_t score;
 };
 

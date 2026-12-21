@@ -124,7 +124,7 @@ int main(int argc, char* argv[])
 
 	bool IsRunning = true;
 
-	while (IsRunning)
+	while (IsRunning) 
 	{
 		SDL_Event event;
 

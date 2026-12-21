@@ -236,8 +236,6 @@ inline void DrawReserveBlock(const RendererComp& rd, const GridComponent& g, con
 inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, TetrisBoardComponent& bc, ActivePiece& ap)
 {
     flecs::world w = it.world();
-    if (w.has<GameOver>()) return;
-    if (w.has<Paused>()) return; // Make sure add the component(tag) in the main loop!
 
     timer.elapsed += it.delta_time();
     if (timer.elapsed < timer.interval) return;
@@ -272,16 +270,18 @@ inline void RegisterTetrominoSystems(flecs::world& ecs)
         .each(DrawActiveBlock);
 
     ecs.system<const RendererComp, const GridComponent, const ReservePieces>("DrawReserveBlock")
-    .term_at(0).src<RendererComp>()
-    .term_at(1).src<GridComponent>()
-    .term_at(2).src<ReservePieces>()
-    .kind(flecs::OnStore)
-    .each(DrawReserveBlock);
+        .term_at(0).src<RendererComp>()
+        .term_at(1).src<GridComponent>()
+        .term_at(2).src<ReservePieces>()
+        .kind(flecs::OnStore)
+        .each(DrawReserveBlock);
 
     ecs.system<DropTimerComp, TetrisBoardComponent, ActivePiece>("DropTetromino")
         .term_at(0).src<DropTimerComp>()
         .term_at(1).src<TetrisBoardComponent>()
         .term_at(2).src<ActivePiece>()
+        .without<Paused>().src<Paused>()
+        .without<GameOver>().src<GameOver>()
         .kind(flecs::OnUpdate)
         .each(ApplyGravity);
 }
