@@ -73,8 +73,7 @@ inline bool BlockFits (const TetrisBoardComponent& bc, ActivePiece& ap, uint8_t 
         const int x = posX + i % 4;
         const int y = posY + i / 4;
 
-        // TODO: has to differnciate hit bottom, hit side and hit blocks to make fit or gameover logic. 
-        if (x < 0 || x >= GridCols || y >= GridRows) // does out of boundary?
+        if (x < 0 || x >= GridCols || y >= GridRows) // does out of boundary? 
         {
             return false;
         }
@@ -203,7 +202,6 @@ inline void DrawReserveBlock(const RendererComp& rd, const GridComponent& g, con
     const uint16_t m = TetrominoShapes[static_cast<int>(rt)][0];
     const SDL_Color colour = TetrominoColours[static_cast<int>(rt)];
 
-
     const SDL_FRect frame {static_cast<float>(g.x + NextBoxCol * g.GridWidth),
         static_cast<float>(g.y + NextBoxRow * g.GridHeight),
         static_cast<float>(NextBoxCols * g.GridWidth),
@@ -235,7 +233,7 @@ inline void DrawReserveBlock(const RendererComp& rd, const GridComponent& g, con
 
 inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, TetrisBoardComponent& bc, ActivePiece& ap)
 {
-    flecs::world w = it.world();
+    flecs::world w = it.stage();
 
     timer.elapsed += it.delta_time();
     if (timer.elapsed < timer.interval) return;
@@ -250,6 +248,16 @@ inline void ApplyGravity (flecs::iter& it, size_t, DropTimerComp& timer, TetrisB
     LockTheBlock(bc, ap, w);
     DeleteTheRow(bc, w); 
     SpawnTetromino(w);
+}
+
+// Need the fast drop logic. 
+inline void DropTetromino(flecs::iter& it, size_t, DropTimerComp& timer, ActivePiece& ap)
+{
+    flecs::world w = it.stage(); // stage() is safer option than it.world() - mutable entity. 
+
+
+    
+
 }
 
 // Render systems. Register after Grid.h's RegisterSystems so blocks draw on top of grid lines.

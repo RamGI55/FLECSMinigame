@@ -5,6 +5,7 @@
 #include "Grid.h"
 #include "InputSystem.h"
 #include "TetrominoSystem.h"
+#include <iostream>
 
 using namespace Components;
 
@@ -97,6 +98,14 @@ int main(int argc, char* argv[])
 
 	ecs.component<GameOver>();
 	ecs.component<Paused>();
+
+	ecs.observer()
+		.with<GameOver>()
+		.event(flecs::OnAdd)
+		.each([](flecs::entity e) {
+		SDL_Log("[frame %lld] GameOver really added",
+			(long long)e.world().get_info()->frame_count_total);   // breakpoint here
+			});
 
 	SpawnTetromino(ecs);
 	InputSystem(ecs);
